@@ -101,20 +101,6 @@ All responses use a consistent envelope: `{ "success": true, "data": ... }` or `
 | POST | `/api/businesses/profile` | session | Create/upsert business profile |
 | GET | `/api/businesses/profile/me` | session | Fetch business profile |
 | PATCH | `/api/businesses/profile/me` | session | Update business profile |
-
-Note: `/api/users/register` requires a session created by OTP verification, which the frontend flow guarantees (register sends the verified phone together with profile data; the backend attaches details to the session user rather than duplicating accounts).
-
-## Module 1 scope
-
-- Landing page with hero search, categories, how-it-works, featured sample jobs (clearly labelled), employer CTA, about, and footer.
-- Multi-step registration: account type (worker or employer, both capabilities available on one account later) → personal info → OTP verification → profile setup, with skip support for non-essential fields.
-- Login with OTP and resend cooldown.
-- Protected dashboard shell showing worker tools and employer tools based on the capabilities on the account, plus editable worker/business profile pages.
-- Jobs discovery page with category and location filtering over clearly-labelled sample data (real job listings arrive in Module 2).
-- Explore Businesses page placeholder with sample entries.
-
-## Development notes
-
-- No secrets in code: database URL, OTP settings, and CORS origin come from environment variables (`backend/.env`, `frontend/.env.local`). Both `.env.example` files document every variable.
-- OTPs and session tokens are stored only as SHA-256 hashes, expire automatically, and are rate-limited (resend cooldown, per-window request caps, attempt limits).
-- Sample job/business data lives in `frontend/src/lib/jobs.ts` and is always badged as sample content until real listings exist.
+ 
+ 
+ 
