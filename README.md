@@ -4,7 +4,7 @@ Connecting Skills. Creating Opportunities.
 
 Local Bridge is a professional employment and networking platform for India's unorganised and underserved workforce. It connects skilled workers (electricians, plumbers, carpenters, mechanics, painters, sales executives, delivery workers, medical representatives, and more) with employers (shop owners, contractors, small businesses, and service companies). The initial release focuses on Telangana, with architecture ready to expand across India.
 
-This repository contains **Module 1**: landing page, phone-based OTP authentication, multi-step onboarding, and dashboard shells for workers and employers.
+ 
 
 ## Repository layout
 
@@ -32,9 +32,9 @@ local-bridge/
 
 ## Tech stack
 
-- **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn-style component library, Lucide icons, React Hook Form + Zod, TanStack Query.
+- **Frontend:** Next.js (App Router), React, TypeScript, CSS.
 - **Backend:** NestJS, TypeScript, Prisma ORM, PostgreSQL, Swagger/OpenAPI docs.
-- **Auth:** phone-number OTP verification with hashed one-time codes, opaque session cookies, rate limits and cooldowns. Development uses a configurable mock SMS provider; swap in a real provider (MSG91, Twilio, etc.) by implementing the `SmsProvider` interface.
+ 
 
 ## Prerequisites
 
@@ -74,12 +74,7 @@ local-bridge/
    npm run dev                    # http://localhost:3000
    ```
 
-## Authentication flow
-
-1. `POST /api/auth/send-otp` with `{ "phoneNumber": "9876543210" }`. In development (`MOCK_OTP_DEBUG=true`), the response includes `devCode` with the generated OTP, and the code is also logged by the mock SMS provider. Disable this in production.
-2. `POST /api/auth/verify-otp` with `{ phoneNumber, code }`. On success the backend sets an httpOnly session cookie (`lb_session`) and returns the user summary including `hasWorkerProfile` / `hasBusinessProfile`.
-3. `GET /api/auth/me` returns the current session user; all users/workers/businesses endpoints require this cookie.
-4. `POST /api/auth/logout` revokes the session and clears the cookie.
+ 
 
 ## API overview
 
